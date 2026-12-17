@@ -13,8 +13,66 @@ main,header,footer{width:min(1140px,90%);margin:auto}header,nav,.brand,.row,foot
 .quick{width:min(1140px,90%);margin:0 auto;display:flex;justify-content:center;gap:24px;font-size:14px;padding:12px 0;color:var(--ice);border-bottom:1px solid var(--line)}
 @media(max-width:1000px){header{flex-wrap:wrap;gap:12px}nav{order:3;width:100%;justify-content:space-between;flex-wrap:wrap}}
 @media(max-width:520px){nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:2px}nav a,.quick a{padding:11px 0}.quick{justify-content:space-between;gap:4px;padding:0;font-size:13px}}
+
+/* Frosted surfaces and fluid layout */
+:root{--ease:cubic-bezier(.22,.75,.22,1);--edge:1px solid #d4eaff38;--rim:inset 0 1px 0 #fff2,inset 0 -1px 0 #7380ff22,0 12px 36px #0002}
+body{background:radial-gradient(ellipse 72% 530px at 82% 0,#1b3358aa,transparent),radial-gradient(ellipse 50% 440px at 8% 12%,#44318044,transparent),#070e20}
+header,main,footer,.quick{width:min(1180px,92%)}
+header,.glass,article,.btn:not(.primary),#toggle{border:var(--edge);box-shadow:var(--rim);background:linear-gradient(125deg,#deefff15,#839dfa09 56%,#99dbff12),#101b366b;-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%)}
+header{margin-top:16px;padding:10px 14px 10px 18px;border-radius:40px;gap:12px;position:relative;z-index:5}
+nav{gap:clamp(10px,1.6vw,24px);color:#e3ebff}nav a,.quick a{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;transition:color .22s}
+.quick{padding:3px 0;border:0;gap:32px;color:#b7cbe6}
+.brand .mark{transition:transform .5s var(--ease)}.brand:hover .mark{transform:rotate(-9deg) scale(1.06)}
+.hero{padding-block:clamp(52px,6.6vw,92px)}.art{right:-4%;mask-image:linear-gradient(90deg,transparent,black 42%,black 86%,transparent)}
+.art:after{background:linear-gradient(#070e20,transparent 24%,transparent 78%,#070e20);mask-image:linear-gradient(transparent,#000 18%,#000)}
+.art{mask-image:linear-gradient(90deg,transparent,#000 41%,#000 83%,transparent),linear-gradient(transparent,#000 22%,#000 80%,transparent);mask-composite:intersect}
+.hero:after{content:"";position:absolute;inset:10% 0 10% 48%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 56% 52%,#52f6ff24,transparent 48%),radial-gradient(ellipse at 70% 60%,#a06cff21,transparent 60%);animation:light 9s ease-in-out infinite alternate}
+@keyframes light{to{transform:translate(-4%,3%) scale(.94);opacity:.55}}
+.hero small{display:inline-flex;align-items:center;letter-spacing:.11em;border:1px solid #92faff36;border-radius:22px;background:#57e3ff09;padding:7px 13px}
+h1{margin-top:22px;letter-spacing:-.055em}h1 span{background-size:125% 100%}
+article,.glass{position:relative;isolation:isolate;border-radius:26px;padding:clamp(22px,2.2vw,32px);transition:transform .45s var(--ease),border-color .35s,box-shadow .35s}
+article:before,.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(300px circle at var(--x,30%) var(--y,0%),#75ecff24,transparent 75%);opacity:0;transition:opacity .4s;z-index:-1}
+article:nth-child(even):before{background:radial-gradient(300px circle at var(--x,30%) var(--y,0%),#b693ff30,transparent 75%)}
+article:focus-within,.glass:focus-within{border-color:#9cf5ff95}
+article>a{padding-block:10px;margin-bottom:-8px}article>a:after{content:"";position:absolute;inset:0;border-radius:26px}
+article>a:focus-visible{outline-offset:1px}
+#services{background:radial-gradient(ellipse at 12% 38%,#6245bf40,transparent 54%),radial-gradient(ellipse at 85% 64%,#038dba30,transparent 54%)}
+.btn,button{transition:transform .32s var(--ease),border-color .3s,box-shadow .35s}.primary{box-shadow:inset 0 1px 1px #fffc,0 5px 23px #4deaff2e}
+.arrow{transition:transform .35s var(--ease)}
+@media(hover:hover) and (pointer:fine){
+article:hover{transform:translateY(-5px);border-color:#9cefff72;box-shadow:var(--rim),0 18px 35px #04091b55}
+article:hover:before,.glass:hover:before{opacity:1}
+article:hover a .arrow{transform:translateX(4px)}.btn:hover .arrow{transform:translateY(-2px)}.btn[download]:hover .arrow{transform:translateY(3px)}
+}
+.btn:active,button:active{transform:scale(.97)}
+.split>*{min-width:0}input,textarea,select{max-width:100%}summary{padding-right:28px;position:relative;line-height:1.4}summary:after{position:absolute;right:0;top:0}
+#toggle{display:none}#toggle path{transform-origin:center;transition:transform .3s var(--ease)}
+#toggle[aria-expanded=true] path:first-child{transform:rotate(45deg) translateY(3px)}
+#toggle[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-3px)}
+.skip:focus{z-index:9}
+@media(max-width:1080px){
+header{flex-wrap:wrap;border-radius:26px}nav{order:3;width:100%;justify-content:space-around}
+#toggle:not([hidden]){order:2;display:flex;min-height:44px;padding:10px 15px;gap:8px}
+header>.btn{margin-left:auto;padding:12px 16px}
+#toggle[aria-expanded=false]:not([hidden])+nav{display:none}
+#toggle[aria-expanded=true]+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;animation:open .28s var(--ease)}
+nav a{background:#abcaff0b;border-radius:15px}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
+}
+@media(max-width:760px){
+header{margin-top:10px;padding:8px 10px;gap:6px}.quick{gap:0;justify-content:space-around;font-size:14px}
+.hero{padding-block:38px 44px}.hero h1{font-size:clamp(40px,11vw,64px)}.hero p{margin:20px 0 26px;max-width:32em}
+.art{opacity:.36;background-position:right 30%;background-size:196% auto}
+.hero:after{inset:0 0 0 20%}.row{gap:10px}section:not(.hero){padding:38px 0}
+h2{font-size:clamp(31px,7vw,41px);margin-bottom:24px}
+.grid{gap:14px}.split{gap:18px}.glass{padding:20px}
+}
+@media(max-width:550px){header>.btn{display:none}#toggle:not([hidden]){margin-left:auto}#toggle[aria-expanded=true]+nav{grid-template-columns:repeat(2,1fr)}nav a{font-size:15px}.quick{font-size:13px}.hero .btn{font-size:14px;padding:15px 12px;gap:7px}.brand{letter-spacing:.13em}.art{opacity:.31}.hero p{font-size:16px}.contacts a{padding:6px 0}}
+@media(max-width:380px){.hero .btn{width:100%}.hero small{font-size:9px}#toggle:not([hidden]){padding:9px 12px}.brand{font-size:14px}.glass{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-transparency:reduce){header,article,.glass,.btn:not(.primary){background:#16213b;backdrop-filter:none}.hero:after{display:none}}
 </style></head><body><a class="skip" href="#services">Skip to services</a>
-<header id="home"><a class="brand" href="#home"><span class="mark"><img src="logo.webp" alt=""></span>ORIBISERV</a><nav><a href="/?view=store">Store</a><a href="/?view=balance">Account</a><a href="#services">Services</a><a href="#industry">Industry</a><a href="#contact">Contact</a><a href="/?view=balance">Client portal <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 15L15 5M5 5H15V15"/></svg></a></nav><a href="#quote" class="btn">Request a quote</a></header>
+<div id="home"></div><header><a class="brand" href="#home"><span class="mark"><img src="logo.webp" alt=""></span>ORIBISERV</a><button id="toggle" aria-controls="navigation" aria-expanded="false" hidden>Menu <svg aria-hidden="true" width="18" height="18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h14"/><path d="M2 12h14"/></svg></button><nav id="navigation"><a href="/?view=store">Store</a><a href="/?view=balance">Account</a><a href="#services">Services</a><a href="#industry">Industry</a><a href="#contact">Contact</a><a href="/?view=balance">Client portal <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 15L15 5M5 5H15V15"/></svg></a></nav><a href="#quote" class="btn">Request a quote</a></header>
 <div class="quick"><a href="/?view=products">Internet</a><a href="/?view=coverage">Coverage</a><a href="/?view=support">Support</a><a href="/?view=portal">All tools</a></div>
 <main><section class="hero"><div class="art"></div><small><i class="dot"></i>Standerton · Mpumalanga</small><h1>IT support for<br><span>every shift.</span></h1><p>From a dispatch desk that won’t print to a new fleet of laptops, OribiServ handles IT, CCTV and device supply for industrial sites, local businesses and homes.</p><div class="row"><a class="btn primary" href="#quote">Request a quote <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 15L15 5M5 5H15V15"/></svg></a><a href="OribiServ-Profile.pdf" class="btn" download>Company profile <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2V14M5 9L10 14L15 9M3 18H17"/></svg></a></div></section>
 <section id="services"><small>Our services</small><h2>What do you need help with?</h2><div class="grid"><article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8M12 17v4M7 11h3l2-4 2 6 2-2h2"/></svg><h3>IT support &amp; repairs</h3><p>Get help with a slow laptop, a printer fault, email or software. Compare repair and replacement costs before deciding.</p><a data-choice="0" href="#quote">Request support <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10H18M12 4L18 10L12 16"/></svg></a></article><article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l15-6 3 8-15 6zM18 11l2 2 2-1-2-5-1 1M10 16l2 5h8M20 18v5"/></svg><h3>CCTV systems</h3><p>Plan camera views, storage and playback checks. Installation depends on site approval and verification of provider credentials.</p><a data-choice="1" href="#quote">Discuss CCTV <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10H18M12 4L18 10L12 16"/></svg></a></article><article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h12v12H3zM1 19h10M15 9h7v13h-7zM18 19h1"/></svg><h3>Device sales</h3><p>Compare new and refurbished laptops, desktops and phones. Ask about stock, battery condition, accessories and warranty.</p><a data-choice="2" href="#quote">Request device pricing <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10H18M12 4L18 10L12 16"/></svg></a></article><article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8Q12 -1 22 8M5 12Q12 5 19 12M8 16Q12 12 16 16M12 20h.1"/></svg><h3>Internet &amp; hosting</h3><p>Check fibre, LTE or 5G availability at your address. Get help with Wi-Fi, business email, domains and hosting.</p><a data-choice="3" href="#quote">Enquire about coverage <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10H18M12 4L18 10L12 16"/></svg></a></article><article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg><h3>Websites &amp; apps</h3><p>Commission a company profile, a mobile-friendly website or a small app to manage bookings and service requests.</p><a data-choice="4" href="#quote">Discuss a project <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10H18M12 4L18 10L12 16"/></svg></a></article><article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-7h4v7"/></svg><h3>Local call-outs</h3><p>Moving a desk, setting up a home router or connecting Home Assistant devices? Ask about one-off jobs in and around Standerton.</p><a data-choice="5" href="#quote">Arrange a visit <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10H18M12 4L18 10L12 16"/></svg></a></article></div></section>
@@ -43,4 +101,28 @@ form.onsubmit=e=>{e.preventDefault();const f=form.elements,area=f.area.value.tri
 const body=encodeURIComponent('Hello OribiServ, please quote for '+select.value+' in '+area+'.\n\n'+job);
 out.textContent='If your app doesn’t open, call 079 898 3375 or email info@naztech.space.';
 if(e.submitter?.value==='mail')location.href='mailto:info@naztech.space?subject='+encodeURIComponent('Quote request – '+select.value)+'&body='+body;else window.open('https://wa.me/27798983375?text='+body,'_blank','noopener,noreferrer')};
+</script><script>
+const menuButton=document.querySelector('#toggle'), header=document.querySelector('header');
+const setMenu=open=>menuButton.setAttribute('aria-expanded',String(open));
+menuButton.hidden=false;
+menuButton.onclick=()=>setMenu(menuButton.getAttribute('aria-expanded')!=='true');
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){setMenu(false);menuButton.focus()}
+});
+document.addEventListener('click',e=>{if(!header.contains(e.target)||e.target.closest('a'))setMenu(false)});
+header.addEventListener('focusout',e=>{if(e.relatedTarget&&!header.contains(e.relatedTarget))setMenu(false)});
+matchMedia('(max-width:1080px)').addEventListener('change',()=>setMenu(false));
+const shine=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+document.querySelectorAll('article,.glass').forEach(panel=>{
+ let frame=0;
+ panel.addEventListener('pointermove',e=>{
+  if(!shine.matches||frame||e.pointerType==='touch')return;
+  frame=requestAnimationFrame(()=>{
+   const box=panel.getBoundingClientRect();
+   panel.style.setProperty('--x',(e.clientX-box.left)+'px');
+   panel.style.setProperty('--y',(e.clientY-box.top)+'px');
+   frame=0;
+  });
+ },{passive:true});
+});
 </script></body></html>
