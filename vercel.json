@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/crm", "destination": "/?view=balance", "permanent": false }
+  ]
+}

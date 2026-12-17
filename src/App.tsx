@@ -28,8 +28,37 @@ import { Dashboard as LedgerDashboard } from './pages/Dashboard';
 import { CRM as LedgerCRM } from './pages/CRM';
 import { Invoices as LedgerInvoices } from './pages/Invoices';
 
+const publicViews = ['store','balance','products','coverage','support','portal'];
+
+function CompanyHome({navigate}: {navigate: (page: string) => void}) {
+  const frame = React.useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    function receive(event: MessageEvent) {
+      if (event.origin !== location.origin || event.source !== frame.current?.contentWindow) return;
+      if (event.data?.type === 'oribiserv:open' && publicViews.includes(event.data.page)) {
+        navigate(event.data.page);
+        window.scrollTo(0, 0);
+      }
+    }
+    window.addEventListener('message', receive);
+    return () => window.removeEventListener('message', receive);
+  }, [navigate]);
+  return <iframe title="OribiServ Standerton" ref={frame} src="/oribi/home.html"
+    style={{display:'block', width:'100%',height:'100dvh',border:'none',background:'#070e20'}} />;
+}
+
 function AppContent() {
-  const [activePage, setActivePage] = useState('home');
+  const [activePage, setActivePage] = useState(() => {
+    const view = new URLSearchParams(location.search).get('view') || '';
+    return publicViews.includes(view) ? view : 'home';
+  });
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (publicViews.includes(url.searchParams.get('view') || '')) {
+      url.searchParams.delete('view');
+      history.replaceState(history.state, '', url);
+    }
+  }, []);
   const { user, isAdmin } = useAuth();
 
   useEffect(() => {
@@ -38,6 +67,8 @@ function AppContent() {
       delete (window as any).navigateTo;
     };
   }, []);
+
+  if (activePage === 'home') return <CompanyHome navigate={setActivePage} />;
 
   // Determine if we are in the Ledger (Admin/Accounting) views
   const isLedgerView = ['dashboard', 'accounting', 'invoices', 'payments', 'crm', 'inventory', 'projects', 'settings'].includes(activePage);
@@ -255,3 +286,4 @@ function App() {
 }
 
 export default App;
+
